@@ -27,8 +27,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
-        tamil: ['"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+        tamil: ['"Noto Sans Tamil"', '"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         card: '16px',

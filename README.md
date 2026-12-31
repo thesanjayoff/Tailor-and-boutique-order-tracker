@@ -28,7 +28,7 @@ Demo data loads automatically on first run: **3 workers, 60 customers, 120 order
 
 ## Tech Stack & Justification (Camera & Notifications)
 
-**Choice:** Installable **Offline-First Progressive Web App (PWA)** — React 18, TypeScript, Vite, Tailwind CSS, `vite-plugin-pwa` (Workbox), Web Crypto API (AES-256-GCM + PBKDF2-SHA256), bundled `@fontsource/noto-sans-tamil` + `@fontsource/plus-jakarta-sans`.
+**Choice:** Installable **Offline-First Progressive Web App (PWA)** — React 18, TypeScript, Vite, Tailwind CSS, `vite-plugin-pwa` (Workbox), Web Crypto API (AES-256-GCM + PBKDF2-SHA256), bundled `@fontsource/noto-sans-tamil` + `@fontsource/atkinson-hyperlegible`.
 
 - **Why PWA first:** Zero Play Store friction on low-end shop Android phones and tablets, instant offline caching via Workbox, direct browser HarfBuzz Tamil Unicode shaping for **100% accurate Tamil slips/tags/bills** (PDF & thermal 58mm/80mm print stylesheets), and built-in Web Crypto without native binary bloat.
 - **Camera trade-offs:** Uses `<input type="file" accept="image/*" capture="environment">` + HTML Canvas re-encoding to **strip EXIF/GPS metadata** before AES-GCM encrypted storage, plus native `FaceDetector` privacy warnings where supported (garments/cloth/design photos only).
@@ -110,4 +110,4 @@ The built-in **Evaluation & Pilot Timing Log** inside Settings lets teams collec
 - Face detection uses the native browser `FaceDetector` API where available; browsers lacking it show a manual privacy reminder instead of running a heavy ML bundle offline.
 - Offline voice recognition depends on browser `SpeechRecognition` support (falls back cleanly to editable confirm-screen text or configured Bhashini / Sarvam AI adapters).
 - Sync server uses a single-container JSONL + JSON file store (`DATA_DIR=/data`); for multi-shop SaaS deployments you should add TLS termination, backup rotation, and stronger auth.
-- Note: A standalone `juice` design generation was skipped because the connected Juice account currently has `0` credits remaining; the UI uses a custom warm South-Indian craft design system (`#FAF7F2` parchment, `#8B2635` zari crimson, `#B47B2B` antique gold, `#2F6F4E` sage, bundled Noto Sans Tamil + Plus Jakarta Sans).
+- Note: A standalone `juice` design generation was skipped because the connected Juice account currently has `0` credits remaining; the UI uses a custom warm South-Indian craft design system (`#FAF7F2` parchment, `#8B2635` zari crimson, `#B47B2B` antique gold, `#2F6F4E` sage, bundled Noto Sans Tamil + Atkinson Hyperlegible).
