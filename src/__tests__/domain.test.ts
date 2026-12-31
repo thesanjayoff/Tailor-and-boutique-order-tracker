@@ -19,7 +19,7 @@ import {
   renderTemplate,
 } from '../modules/reminders';
 import { matchesTamilSearch, transliterateTamil } from '../lib/tamil';
-import { parseMeasurementSpeech } from '../lib/voice';
+import { parseMeasurementSpeech, validateVoiceEndpoint } from '../lib/voice';
 import { buildUpiUri } from '../lib/upi';
 import { generateIcsFeed } from '../lib/ical';
 import {
@@ -153,6 +153,14 @@ describe('Tamil search, transliteration & voice entry parser', () => {
     expect(ta.find((x) => x.fieldId === 'chest')?.value).toBe(38);
     expect(ta.find((x) => x.fieldId === 'waist')?.value).toBe(32);
     expect(ta.find((x) => x.fieldId === 'length')?.value).toBe(14.5);
+  });
+
+  it('validates voice ASR endpoints with HTTPS allowlist to prevent SSRF', () => {
+    expect(validateVoiceEndpoint('https://api.sarvam.ai/speech-to-text', ['api.sarvam.ai'])).toBe(
+      'https://api.sarvam.ai/speech-to-text'
+    );
+    expect(() => validateVoiceEndpoint('http://api.sarvam.ai/speech-to-text', ['api.sarvam.ai'])).toThrow();
+    expect(() => validateVoiceEndpoint('https://169.254.169.254/latest/meta-data', ['api.sarvam.ai'])).toThrow();
   });
 });
 

@@ -116,6 +116,24 @@ export interface VoiceProviderAdapter {
   }): Promise<VoiceTranscriptResult>;
 }
 
+export function validateVoiceEndpoint(urlStr: string, allowedHosts: string[]): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(urlStr);
+  } catch {
+    throw new Error('Invalid voice API endpoint URL');
+  }
+  if (parsed.protocol !== 'https:') {
+    throw new Error('Voice API endpoint must use HTTPS');
+  }
+  const host = parsed.hostname.toLowerCase();
+  const ok = allowedHosts.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
+  if (!ok) {
+    throw new Error(`Voice API host "${host}" is not in the allowlist`);
+  }
+  return parsed.toString();
+}
+
 export const VOICE_ADAPTERS: Record<VoiceProviderId, VoiceProviderAdapter> = {
   offline: {
     id: 'offline',
@@ -147,7 +165,8 @@ export const VOICE_ADAPTERS: Record<VoiceProviderId, VoiceProviderAdapter> = {
           warning: 'Bhashini API key/endpoint not configured — fell back to offline mode.',
         };
       }
-      const res = await fetch(endpoint, {
+      const safeUrl = validateVoiceEndpoint(endpoint, ['dhruva-api.bhashini.gov.in', 'meity-auth.ulcacontrib.org']);
+      const res = await fetch(safeUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -188,8 +207,11 @@ export const VOICE_ADAPTERS: Record<VoiceProviderId, VoiceProviderAdapter> = {
           warning: 'Sarvam AI API key not configured — fell back to offline mode.',
         };
       }
-      const url = endpoint || 'https://api.sarvam.ai/speech-to-text';
-      const res = await fetch(url, {
+      const safeUrl = validateVoiceEndpoint(
+        endpoint || 'https://api.sarvam.ai/speech-to-text',
+        ['api.sarvam.ai', 'sarvam.ai']
+      );
+      const res = await fetch(safeUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
